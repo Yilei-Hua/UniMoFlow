@@ -17,8 +17,8 @@ UniMoFlow studies 3D human motion generation and instruction-driven motion editi
 
 - Paper: [arXiv](https://arxiv.org/abs/2608.09143) | [PDF](https://arxiv.org/pdf/2608.09143)
 - Project page: [UniMoFlow](https://yilei-hua.github.io/UniMoFlow/)
-- Checkpoints: [Baidu Netdisk](https://pan.baidu.com/s/1FT7uGIhXzmHsaVIkc8-TuQ) (access code: `wpun`)
-- Omni-MoEdit synthetic data: [Baidu Netdisk](https://pan.baidu.com/s/1U7aOf-z9cjHXogDayprQyA) (access code: `uupk`)
+- Checkpoints: [Hugging Face](https://huggingface.co/YLpanda/UniMoFlow) | [Baidu Netdisk](https://pan.baidu.com/s/1FT7uGIhXzmHsaVIkc8-TuQ) (access code: `wpun`)
+- Omni-MoEdit synthetic data: [Hugging Face](https://huggingface.co/datasets/YLpanda/Omni-MoEdit) | [Baidu Netdisk](https://pan.baidu.com/s/1U7aOf-z9cjHXogDayprQyA) (access code: `uupk`)
 
 ## What Is Included
 
@@ -74,7 +74,14 @@ mkdir -p checkpoints/{vae,base_dit,unimoflow} \
   pretrained/{umt5-xxl,evaluator,t5-v1_1-base,Qwen3-8B} data outputs
 ```
 
-Download the project [checkpoint bundle](https://pan.baidu.com/s/1FT7uGIhXzmHsaVIkc8-TuQ) (access code: `wpun`) and place its three subfolders directly under `checkpoints/`. Then prepare the external dependencies according to `PRETRAINED_MODELS.md`. The remaining external or pending assets are:
+Download the project checkpoints from [Hugging Face](https://huggingface.co/YLpanda/UniMoFlow) or the original [Baidu Netdisk bundle](https://pan.baidu.com/s/1FT7uGIhXzmHsaVIkc8-TuQ) (access code: `wpun`). Run the following from the repository root to preserve the expected paths:
+
+```bash
+pip install -U huggingface_hub
+hf download YLpanda/UniMoFlow --include "checkpoints/**" --local-dir .
+```
+
+For the Baidu bundle, extract its three subfolders under `checkpoints/`. UniMoFlow and VAE are needed for generation/editing; Base DiT is used for synthetic-data construction. Both Native and SAFE use the same UniMoFlow checkpoint. See [asset setup](PRETRAINED_MODELS.md) for the data download, SHA-256 checksums, and external dependencies:
 
 - Official [SnapMoGen evaluator checkpoint](https://github.com/snap-research/SnapMoGen#12-models-and-dependencies); see [download and placement instructions](PRETRAINED_MODELS.md#official-snapmogen-evaluator).
 - uMT5 text encoder assets.
