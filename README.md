@@ -76,7 +76,7 @@ mkdir -p checkpoints/{vae,base_dit,unimoflow} \
 
 Download the project [checkpoint bundle](https://pan.baidu.com/s/1FT7uGIhXzmHsaVIkc8-TuQ) (access code: `wpun`) and place its three subfolders directly under `checkpoints/`. Then prepare the external dependencies according to `PRETRAINED_MODELS.md`. The remaining external or pending assets are:
 
-- Evaluator checkpoint.
+- Official [SnapMoGen evaluator checkpoint](https://github.com/snap-research/SnapMoGen#12-models-and-dependencies); see [download and placement instructions](PRETRAINED_MODELS.md#official-snapmogen-evaluator).
 - uMT5 text encoder assets.
 - Omni-MoEdit synthetic edit data.
 
@@ -85,6 +85,7 @@ Download the project [checkpoint bundle](https://pan.baidu.com/s/1FT7uGIhXzmHsaV
 | Dependency | Role | Official source |
 |---|---|---|
 | SnapMoGen | Base text-motion dataset used for generation training and Omni-MoEdit synthesis | [Project](https://snap-research.github.io/SnapMoGen/) · [Code](https://github.com/snap-research/SnapMoGen) · [Data](https://huggingface.co/datasets/Ericguo5513/SnapMoGen) |
+| SnapMoGen evaluator | Official text-motion evaluator used for evaluation and automatic filtering | [Instructions](https://github.com/snap-research/SnapMoGen#12-models-and-dependencies) · [Download script](https://github.com/snap-research/SnapMoGen/blob/main/prepare/download_evaluators.sh) |
 | Qwen3-8B | Generates edit commands, target captions, reverse instructions, and auxiliary annotations | [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) |
 | uMT5-XXL | Frozen text encoder used by the motion models | [google/umt5-xxl](https://huggingface.co/google/umt5-xxl) |
 | T5 v1.1 Base | Text encoder used by the text-motion evaluator | [google/t5-v1_1-base](https://huggingface.co/google/t5-v1_1-base) |
@@ -151,7 +152,7 @@ python evaluate_unimoflow.py \
   --output_dir ../outputs/evaluation
 ```
 
-The evaluator reports text-to-motion metrics and editing metrics used in the paper. Dataset paths and evaluator checkpoints are configured in `configs/unimoflow.yaml`.
+Evaluation uses the official [SnapMoGen text-motion evaluator](https://github.com/snap-research/SnapMoGen) to compute the text-to-motion and editing metrics used in the paper. See [evaluator setup](PRETRAINED_MODELS.md#official-snapmogen-evaluator) for the upstream download and expected local path. Dataset paths and evaluator checkpoints are configured in `configs/unimoflow.yaml`.
 
 ## Omni-MoEdit Data Synthesis
 
