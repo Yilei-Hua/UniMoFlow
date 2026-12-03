@@ -28,7 +28,12 @@ UniMoFlow studies 3D human motion generation and instruction-driven motion editi
 
 The [project page](https://yilei-hua.github.io/UniMoFlow/#results) now includes reduced-capacity editing, MotionFix adaptation against official TMED/MotionLab weights, and a 14-participant blinded study. See [results and evaluation protocols](docs/RESULTS.md) for the values and interpretation. The Omni-MoEdit SAFE FID is **13.44 at CFG 4.5**; the previous 12.45 value belonged to a separate CFG-5 run.
 
-**Authors:** Yilei Hua, Beibei Jing, Ce Zheng, Hanyu Zhou, Yawei Luo, and Wei Yang (corresponding author).
+**Authors:** Yilei Hua<sup>1</sup>, Beibei Jing<sup>1</sup>, Ce Zheng<sup>1</sup>, Hanyu Zhou<sup>2,3</sup>, Yawei Luo<sup>4</sup>, Wei Yang<sup>1,*</sup> (corresponding author).
+
+1. School of Computer Science, Huazhong University of Science and Technology
+2. School of Computing, National University of Singapore
+3. Forma AI, Xingtai Qiyuan Co., Ltd.
+4. School of Software Technology, Zhejiang University
 
 ## What Is Included
 
