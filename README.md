@@ -1,11 +1,13 @@
 # UniMoFlow
 
+[![AAAI 2027](https://img.shields.io/badge/AAAI-2027%20Accepted-1f6f5c.svg)](https://openreview.net/forum?id=UY7yuAwK12)
+
 [![arXiv](https://img.shields.io/badge/arXiv-2608.09143-b31b1b.svg)](https://arxiv.org/abs/2608.09143)
 [![Project Page](https://img.shields.io/badge/Project-Page-1f6f5c.svg)](https://yilei-hua.github.io/UniMoFlow/)
 
 Official code release for **UniMoFlow: Grounding Instruction-Driven 3D Human Motion Editing in Generation**.
 
-UniMoFlow studies 3D human motion generation and instruction-driven motion editing in a unified latent flow-matching framework. The model treats text-to-motion generation and source-conditioned editing as mutually supportive abilities: it learns from high-quality text-to-motion data and synthetic instruction-edit triplets, then switches between generation and editing through a shared context token sequence and task-aware attention masks. The repository also includes the **Omni-MoEdit** data synthesis pipeline used to construct instruction-driven edit supervision.
+UniMoFlow studies 3D human motion generation and instruction-driven motion editing in a unified latent flow-matching framework. The method expands fine-grained text–motion data into native editing supervision, then jointly learns generation and editing with a shared Transformer, task tags, attention masks, and lightweight heads. Real text–motion data supplies the generative prior alongside synthetic edit pairs. The repository also includes the **Omni-MoEdit** data synthesis pipeline used to construct instruction-driven edit supervision.
 
 > Paper: [arXiv:2608.09143](https://arxiv.org/abs/2608.09143). Project page: [UniMoFlow](https://yilei-hua.github.io/UniMoFlow/).
 
@@ -19,6 +21,14 @@ UniMoFlow studies 3D human motion generation and instruction-driven motion editi
 - Project page: [UniMoFlow](https://yilei-hua.github.io/UniMoFlow/)
 - Checkpoints: [Hugging Face](https://huggingface.co/YLpanda/UniMoFlow) | [Baidu Netdisk](https://pan.baidu.com/s/1FT7uGIhXzmHsaVIkc8-TuQ) (access code: `wpun`)
 - Omni-MoEdit synthetic data: [Hugging Face](https://huggingface.co/datasets/YLpanda/Omni-MoEdit) | [Baidu Netdisk](https://pan.baidu.com/s/1U7aOf-z9cjHXogDayprQyA) (access code: `uupk`)
+
+## Research update — December 3, 2026
+
+**Accepted to the AAAI 2027 Main Technical Track.** [OpenReview](https://openreview.net/forum?id=UY7yuAwK12).
+
+The [project page](https://yilei-hua.github.io/UniMoFlow/#results) now includes reduced-capacity editing, MotionFix adaptation against official TMED/MotionLab weights, and a 14-participant blinded study. See [results and evaluation protocols](docs/RESULTS.md) for the values and interpretation. The Omni-MoEdit SAFE FID is **13.44 at CFG 4.5**; the previous 12.45 value belonged to a separate CFG-5 run.
+
+**Authors:** Yilei Hua, Beibei Jing, Ce Zheng, Hanyu Zhou, Yawei Luo, and Wei Yang (corresponding author).
 
 ## What Is Included
 
@@ -128,6 +138,8 @@ python run_unimoflow.py \
   --self_flowedit true \
   --output_dir ../outputs/edit
 ```
+
+Native editing starts from Gaussian noise; SAFE starts from the source motion and uses re-noised, source-conditioned queries. Select Native for substantial restructuring or SAFE for localized refinements; this is a manual choice, and SAFE provides soft preservation rather than hard joint/time locks. Both use the same checkpoint.
 
 Use `python codes/run_unimoflow.py --help` for available generation, editing, sampling, and output options.
 
