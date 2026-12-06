@@ -17,23 +17,24 @@ UniMoFlow studies 3D human motion generation and instruction-driven motion editi
 
 ## Links
 
-- Paper: [arXiv](https://arxiv.org/abs/2608.09143) | [PDF](https://arxiv.org/pdf/2608.09143)
+- Paper: [arXiv](https://arxiv.org/abs/2608.09143) | [arXiv PDF](https://arxiv.org/pdf/2608.09143) | [Updated extended manuscript and supplementary material](https://yilei-hua.github.io/UniMoFlow/papers/UniMoFlow_extended.pdf)
 - Project page: [UniMoFlow](https://yilei-hua.github.io/UniMoFlow/)
 - Checkpoints: [Hugging Face](https://huggingface.co/YLpanda/UniMoFlow) | [Baidu Netdisk](https://pan.baidu.com/s/1FT7uGIhXzmHsaVIkc8-TuQ) (access code: `wpun`)
 - Omni-MoEdit synthetic data: [Hugging Face](https://huggingface.co/datasets/YLpanda/Omni-MoEdit) | [Baidu Netdisk](https://pan.baidu.com/s/1U7aOf-z9cjHXogDayprQyA) (access code: `uupk`)
 
-## Research update — December 3, 2026
+## Research update — December 6, 2026
 
 **Accepted to the AAAI 2027 Main Technical Track.** [OpenReview](https://openreview.net/forum?id=UY7yuAwK12).
 
-The [project page](https://yilei-hua.github.io/UniMoFlow/#results) now includes reduced-capacity editing, MotionFix adaptation against official TMED/MotionLab weights, and a 14-participant blinded study. See [results and evaluation protocols](docs/RESULTS.md) for the values and interpretation. The Omni-MoEdit SAFE FID is **13.44 at CFG 4.5**; the previous 12.45 value belonged to a separate CFG-5 run.
+The [updated extended manuscript](https://yilei-hua.github.io/UniMoFlow/papers/UniMoFlow_extended.pdf) includes the revised main paper and complete supplementary material; this author-maintained copy is separate from the arXiv version history. The [project page](https://yilei-hua.github.io/UniMoFlow/#results) includes reduced-capacity editing, MotionFix adaptation against official TMED/MotionLab weights, and a 14-participant blinded study. See [results and evaluation protocols](docs/RESULTS.md) for the values and interpretation. The Omni-MoEdit SAFE FID is **13.44 at CFG 4.5**; the previous 12.45 value belonged to a separate CFG-5 run.
 
-**Authors:** Yilei Hua<sup>1</sup>, Beibei Jing<sup>1</sup>, Ce Zheng<sup>1</sup>, Hanyu Zhou<sup>2,3</sup>, Yawei Luo<sup>4</sup>, Wei Yang<sup>1,*</sup> (corresponding author).
+**Authors:** Yilei Hua<sup>1</sup>, Beibei Jing<sup>2</sup>, Ce Zheng<sup>1</sup>, Hanyu Zhou<sup>3,4</sup>, Yawei Luo<sup>5</sup>, Wei Yang<sup>1,*</sup> (corresponding author).
 
 1. School of Computer Science, Huazhong University of Science and Technology
-2. School of Computing, National University of Singapore
-3. Forma AI, Xingtai Qiyuan Co., Ltd.
-4. School of Software Technology, Zhejiang University
+2. Nanyang Normal University
+3. School of Computing, National University of Singapore
+4. Forma AI, Xingtai Qiyuan Co., Ltd.
+5. School of Software Technology, Zhejiang University
 
 ## What Is Included
 
